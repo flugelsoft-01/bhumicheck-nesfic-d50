@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BhumiCheck · Land Health Check for Assam Land Records (NESFIC-D-50)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="BhumiCheck is an advisory land-record health check and early risk detection platform for Assam Revenue Circles (NESFIC-D-50), flagging missing area, zero revenue, pattadar gaps, legacy notes, and cadastral map overlaps."
+    />
+    <meta
+      name="keywords"
+      content="BhumiCheck, NESFIC-D-50, Assam Land Records, Land Health Check, Cadastral Map Mismatch, Revenue Circle Assam, Flugelsoft Labs, Kalyanjit Hatibaruah, GIS Land Audit"
+    />
+    <meta name="author" content="Kalyanjit Hatibaruah, Flugelsoft Labs" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Geographic & GEO (Generative Engine Optimization) Meta Tags -->
+    <meta name="geo.region" content="IN-AS" />
+    <meta name="geo.placename" content="Dispur, Kamrup Metropolitan, Assam, India" />
+    <meta name="geo.position" content="26.1445;91.7362" />
+    <meta name="ICBM" content="26.1445, 91.7362" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="BhumiCheck · Land Health Check (NESFIC-D-50)" />
+    <meta
+      property="og:description"
+      content="Proactive, advisory-only land record consistency and cadastral overlap detection for Assam's Revenue & Disaster Management Department."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Structured Data (JSON-LD) for Search & Generative Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "BhumiCheck — Land Health Check",
+        "applicationCategory": "GovernmentApplication",
+        "operatingSystem": "Web",
+        "description": "Advisory-only automated health-check scanning of digitised Assam land records and cadastral maps to flag errors and inconsistencies before citizen service delays.",
+        "author": {
+          "@type": "Person",
+          "name": "Kalyanjit Hatibaruah"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flugelsoft Labs"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "Assam, India"
+        }
+      }
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

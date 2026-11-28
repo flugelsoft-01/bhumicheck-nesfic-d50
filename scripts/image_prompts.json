@@ -1,0 +1,37 @@
+[
+  {
+    "chapter": 1,
+    "section": "Problem & Solution Workflow",
+    "filename": "01_before_after_workflow.jpg",
+    "title": "Proactive Land Health Check: Shifting from Reactive to Preventive Land Governance",
+    "prompt": "A visionary 16:9 widescreen technological architectural infographic on a clean white and light-gray blueprint grid background illustrating PROACTIVE LAND HEALTH CHECK: SHIFTING FROM REACTIVE TO PREVENTIVE LAND GOVERNANCE. The header features bold dark navy typography with subtitle BhumiCheck (NESFIC-D-50) · Revenue & Disaster Management Department, Assam. The visual presents a clean two-column transformation: Left column (Amber/Crimson, titled CURRENT REACTIVE WORKFLOW): 1) Citizen Applies for Mutation or Bank Loan; 2) Silent Record Defect Discovered Late; 3) Manual File Return & Field Delay; 4) Service Bottlenecks & Land Disputes. Right column (Royal Blue & Emerald Green, titled BHUMICHECK PROACTIVE WORKFLOW): 1) Read-Only Batch Health Scan; 2) 9 Deterministic & Spatial Rules; 3) Risk Score Triage (0-100); 4) Targeted Field Verification & Fast Citizen Service. Includes metric badges: Zero Auto-Modification, Prioritised Field Triage, Fewer Citizen Delays. Clean 2D flat vector aesthetic, royal blue, cyan, emerald green, and gold accents, ultra-sharp typography."
+  },
+  {
+    "chapter": 2,
+    "section": "System Architecture",
+    "filename": "02_system_architecture.jpg",
+    "title": "BhumiCheck Advisory-Only Architecture & Zero Write-Back Data Pipeline",
+    "prompt": "A structured 16:9 widescreen technological architecture infographic on a clean white and light-gray blueprint grid background illustrating BHUMICHECK ADVISORY-ONLY ARCHITECTURE & ZERO WRITE-BACK PIPELINE. The header displays bold dark navy typography with subtitle Containerised GovTech & PostGIS Spatial Stack · Revenue & Disaster Management Dept., Assam. The diagram depicts a 5-stage left-to-right data flow: 1) Approved Source Snapshots (CSV Land Records + GeoJSON/Shapefile Cadastral Maps); 2) Prominent Red Security Shield Firewall labeled STRICT READ-ONLY / NO WRITE-BACK (Advisory Only — Never Alters Title); 3) Assam Unit Normalizer (Bigha-Katha-Lessa to Sq.m + Schema Sanitizer); 4) Dual Validation Core split into FastAPI Deterministic Rule Engine and PostGIS/Shapely R-Tree Spatial Engine; 5) Explainable Risk Scorer (0-100) feeding the Circle Officer Command Dashboard, Leaflet Map Inspector & Immutable Audit Trail. Clean 2D flat vector graphic, crisp borders, royal blue, cyan, emerald green, gold, and crimson accents, ultra-sharp typography."
+  },
+  {
+    "chapter": 3,
+    "section": "Rule Taxonomy & Benchmark",
+    "filename": "03_rule_taxonomy_benchmark.jpg",
+    "title": "9-Rule Land Health Taxonomy & Synthetic Circle Benchmark",
+    "prompt": "A master diagnostic engineering infographic in 16:9 widescreen format on a clean white and light-gray blueprint grid background illustrating 9-RULE LAND HEALTH TAXONOMY & SYNTHETIC CIRCLE BENCHMARK. The header displays bold dark navy typography with subtitle 240 Parcels Scanned Across 4 Dispur Mouzas · 100% Deterministic Explainability. At the top, 5 crisp KPI metric cards: 240 Total Scanned, 112 Healthy (47%), 16 Needs Review, 112 High Risk, 58 Hrs Effort Saved. Below, a 3x3 color-coded diagnostic rule matrix with sharp vector icons and weight badges: R01 Missing Area (+35), R02 Zero Revenue (+25), R03 Incomplete Pattadar (+30), R04 Share Sum != 100% (+25), R05 Patta-Class Conflict (+30), R06 Unresolved Legacy Note (+20), R07 Unmapped Dag (+35), R08 Map-Text Area Mismatch >10% (+35), R09 Cadastral Boundary Overlap (+40). Clean 2D flat vector aesthetic, dark navy, royal blue, cyan, emerald green, amber, and crimson accents, crisp typography."
+  },
+  {
+    "chapter": 4,
+    "section": "Development & Pilot Roadmap",
+    "filename": "04_pilot_roadmap.jpg",
+    "title": "24-Week Development & District Pilot Validation Roadmap",
+    "prompt": "A structured 16:9 widescreen technological roadmap infographic on a clean white and light-gray blueprint grid background illustrating 24-WEEK DEVELOPMENT & DISTRICT PILOT VALIDATION ROADMAP. The header displays bold dark navy typography with subtitle From Rule Co-Design to Controlled Revenue Circle Pilot & Statewide v2.0 Blueprint. The layout presents a 4-phase horizontal milestone timeline: Phase 1 (Weeks 1-4, Royal Blue): Discovery, Defect Taxonomy & Schema Alignment; Phase 2 (Weeks 5-10, Cyan): Core Rule Engine, PostGIS Overlap Detector & UI Prototype; Phase 3 (Weeks 11-16, Emerald Green): MVP, RBAC, Audit Trail & UAT with highlighted Milestone Star Week 16 Pilot-Ready MVP; Phase 4 (Weeks 17-24, Amber/Gold): Controlled District Pilot in 2-3 Revenue Circles, Field Verification (>=85% Precision) & Statewide v2.0 Blueprint. Includes bottom KPI bar: >=85% Precision, >=90% Recall, <15% False Positives. Clean 2D flat vector aesthetic, crisp lines, ultra-sharp typography."
+  },
+  {
+    "chapter": 5,
+    "section": "Parcel Inspector & User Journey",
+    "filename": "05_inspector_concept_wireframe.jpg",
+    "title": "Split-Pane Parcel & Cadastral Overlap Inspector Workflow",
+    "prompt": "A clean 16:9 widescreen UI & workflow framework infographic on a clean white and light-gray blueprint grid background illustrating SPLIT-PANE PARCEL & CADASTRAL OVERLAP INSPECTOR WORKFLOW. The header displays bold dark navy typography with subtitle Unified Textual Register + Interactive Leaflet Map + Human-in-the-Loop Audit Trail. The visual presents a two-pane application framework diagram: Left Pane (Textual Register & Triggered Rules) showing Dag/Patta header badge HIGH RISK 80/100, Bigha-Katha-Lessa vs Map Area comparison box (32.4% diff), Pattadar Share Table, and Triggered Rule Alert Cards (+25, +20, +35). Right Pane (Interactive Cadastral Map & Officer Action) showing a vector cadastral parcel map with a Blue Selected Parcel, Green Healthy Neighbours, and a Bright Red Dashed Spatial Overlap Zone, plus an Official Verification & Immutable Audit Log form below. Clean 2D flat vector aesthetic, royal blue, emerald green, amber, and crimson accents, ultra-sharp typography."
+  }
+]
