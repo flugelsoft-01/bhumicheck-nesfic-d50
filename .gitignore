@@ -5,6 +5,7 @@ backend/.venv/
 .pytest_cache/
 
 # Node / Frontend
+dist/
 frontend/node_modules/
 frontend/dist/
 frontend/.wrangler/

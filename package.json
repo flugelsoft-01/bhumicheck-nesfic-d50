@@ -2,7 +2,7 @@
   "name": "bhumicheck-nesfic-d50",
   "private": true,
   "scripts": {
-    "build": "npm install --prefix frontend && npm run build --prefix frontend",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend && rm -rf dist && cp -R frontend/dist dist",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
