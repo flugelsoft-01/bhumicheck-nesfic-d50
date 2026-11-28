@@ -27,7 +27,7 @@ from models import (
 )
 
 LEGACY_KEYWORDS = re.compile(
-    r"\b(pending|dispute|unresolved|mismatch|review|reconciliation|objection|stay|encroach)\b",
+    r"(?:\b(?:pending|dispute|unresolved|mismatch|review|reconciliation|objection|stay|encroach|dakhal|bibad|namjari)\b|দখল|বিবাদ|নামজাৰি|বকেয়া|জৰীপ)",
     re.IGNORECASE,
 )
 

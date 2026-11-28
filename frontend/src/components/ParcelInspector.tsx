@@ -6,6 +6,7 @@ import { CadastralMap } from './CadastralMap'
 interface ParcelInspectorProps {
   parcelResult: ParcelHealthResult
   nearbyParcels: ParcelHealthResult[]
+  readOnly?: boolean
   onSelectParcel: (p: ParcelHealthResult) => void
   onClose: () => void
   onVerify: (
@@ -26,6 +27,7 @@ const VERIF_OPTIONS: VerificationStatus[] = [
 export function ParcelInspector({
   parcelResult,
   nearbyParcels,
+  readOnly = false,
   onSelectParcel,
   onClose,
   onVerify,
@@ -39,6 +41,22 @@ export function ParcelInspector({
   const [assignedTo, setAssignedTo] = useState(parcelResult.assigned_to ?? 'Lat Mandal (Lot 4)')
   const [notes, setNotes] = useState(parcelResult.verification_notes ?? '')
   const [saving, setSaving] = useState(false)
+  const [simulatedFixed, setSimulatedFixed] = useState<string[]>([])
+
+  const remainingFlags = parcelResult.flags.filter((f) => !simulatedFixed.includes(f.rule_id))
+  const simulatedScore = Math.min(100, remainingFlags.reduce((acc, f) => acc + f.weight, 0))
+  const simulatedStatus =
+    simulatedScore >= 50 || remainingFlags.some((f) => f.severity === 'high')
+      ? 'High Risk'
+      : simulatedScore > 0
+        ? 'Needs Review'
+        : 'Healthy'
+
+  const toggleSimulate = (ruleId: string) => {
+    setSimulatedFixed((prev) =>
+      prev.includes(ruleId) ? prev.filter((id) => id !== ruleId) : [...prev, ruleId]
+    )
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -186,11 +204,18 @@ export function ParcelInspector({
               </div>
             )}
 
-            {/* Triggered Rules */}
+            {/* Triggered Rules + What-If Fix Simulator */}
             <div>
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Triggered Health Rules ({parcelResult.flags.length})
-              </h3>
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Triggered Health Rules ({parcelResult.flags.length})
+                </h3>
+                {parcelResult.flags.length > 0 && (
+                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                    What-If Preview: <strong>{simulatedStatus}</strong> ({simulatedScore}/100)
+                  </span>
+                )}
+              </div>
               {parcelResult.flags.length === 0 ? (
                 <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -198,27 +223,43 @@ export function ParcelInspector({
                 </div>
               ) : (
                 <div className="space-y-2">
-                  {parcelResult.flags.map((flag) => (
-                    <div
-                      key={flag.rule_id}
-                      className={`rounded-lg border p-3 text-xs ${
-                        flag.severity === 'high'
-                          ? 'border-rose-200 bg-rose-50/70 text-rose-900'
-                          : 'border-amber-200 bg-amber-50/70 text-amber-900'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between font-semibold">
-                        <span className="flex items-center gap-1.5">
-                          <AlertTriangle className="h-3.5 w-3.5" />
-                          {flag.title}
-                        </span>
-                        <span className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[11px]">
-                          +{flag.weight} risk
-                        </span>
+                  {parcelResult.flags.map((flag) => {
+                    const isSimFixed = simulatedFixed.includes(flag.rule_id)
+                    return (
+                      <div
+                        key={flag.rule_id}
+                        className={`rounded-lg border p-3 text-xs transition ${
+                          isSimFixed
+                            ? 'border-emerald-200 bg-emerald-50/50 text-emerald-900 opacity-75'
+                            : flag.severity === 'high'
+                              ? 'border-rose-200 bg-rose-50/70 text-rose-900'
+                              : 'border-amber-200 bg-amber-50/70 text-amber-900'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between font-semibold">
+                          <span className="flex items-center gap-1.5">
+                            <AlertTriangle className="h-3.5 w-3.5" />
+                            <span className={isSimFixed ? 'line-through' : ''}>{flag.title}</span>
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <label className="flex cursor-pointer items-center gap-1 text-[11px] font-normal">
+                              <input
+                                type="checkbox"
+                                checked={isSimFixed}
+                                onChange={() => toggleSimulate(flag.rule_id)}
+                                className="accent-emerald-600"
+                              />
+                              Simulate Fix
+                            </label>
+                            <span className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[11px]">
+                              +{flag.weight} risk
+                            </span>
+                          </div>
+                        </div>
+                        <p className="mt-1 text-slate-700">{flag.detail}</p>
                       </div>
-                      <p className="mt-1 text-slate-700">{flag.detail}</p>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
             </div>
@@ -251,8 +292,15 @@ export function ParcelInspector({
               />
             </div>
 
-            {/* Officer Verification Form */}
-            <form onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+            {/* Officer Verification Form (locked in Read-Only Stakeholder mode) */}
+            {readOnly ? (
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
+                <strong className="text-slate-800">Read-Only Stakeholder View:</strong> External users
+                (Banks / Sub-Registrars) can inspect advisory health flags and cadastral maps, but only
+                authorised Revenue Circle officials can log verification actions.
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
                 Official Verification & Triage Action
               </h3>
@@ -305,6 +353,7 @@ export function ParcelInspector({
                 </button>
               </div>
             </form>
+            )}
           </div>
         </div>
       </div>

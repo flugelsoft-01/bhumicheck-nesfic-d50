@@ -2,6 +2,7 @@ import snapshot from '../../frontend/worker/snapshot.json'
 
 interface Env {
   BACKEND_API_URL?: string
+  BHUMICHECK_KV?: KVNamespace
 }
 
 interface VerificationBody {
