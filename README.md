@@ -27,3 +27,11 @@ Open `http://localhost:5173`.
 backend/.venv/bin/pytest backend/tests/test_engine.py -v
 backend/.venv/bin/python docs/generate_pow_pdf.py
 ```
+
+### 4. Deploy to Cloudflare Workers (with Static Assets)
+```bash
+cd frontend
+npx wrangler login
+npm run cf:deploy
+```
+The Worker (`frontend/worker/index.ts`) serves the Vite SPA via Workers Static Assets and handles `/api/*` using the pre-evaluated Dispur snapshot (`frontend/worker/snapshot.json`), or proxies `/api/*` to `BACKEND_API_URL` if configured.
